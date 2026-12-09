@@ -104,3 +104,56 @@
    87  git restore evidence/baptiste-caris/historique-baptiste-caris.txt
    88  echo "===== Historique du 25/11 (TD7, TD8, checkpoints) =====" >> evidence/baptiste-caris/historique-baptiste-caris.txt
    89  history >> evidence/baptiste-caris/historique-baptiste-caris.txt
+
+
+# ===== TD11-TD12 (09/12/2026) =====
+# NOTE : l'historique bash de cette séance a été perdu (arrêt automatique du Codespace
+# après inactivité, sans history -a). Les commandes ci-dessous sont RECONSTITUÉES à partir
+# des captures d'écran prises pendant la séance ; ce n'est pas une sortie brute de `history`.
+pwd
+git pull --ff-only origin main
+python
+#   >>> from src.providers.bloomberg_provider import fetch_bloomberg_prices
+#   >>> fetch_bloomberg_prices("AAPL", mode="LIVE")   -> NotImplementedError
+git switch -c feature/market-snapshot-cli
+python src/main.py
+python tests/validate_market_snapshot.py
+git status
+git add src/main.py tests/validate_market_snapshot.py
+git commit -m "feat(orchestration): implement build_market_snapshot and cli summary"
+git push -u origin HEAD
+ls -R evidence/checkpoint-c
+mkdir -p evidence/checkpoint-c/bapppptist
+mv evidence/checkpoint-c/01_final_market_data.png.png evidence/checkpoint-c/bapppptist/01_final_market_data.png
+git switch main
+git pull --ff-only origin main
+python src/main.py
+source /workspaces/esilv-marketpulse-g02-t27/.venv/bin/activate
+python -m pip install dash plotly
+python src/dashboard.py
+git fetch origin
+git switch feature/release-td12
+python tests/validate_cli_dash_consistency.py
+deactivate
+cd /tmp
+git clone https://github.com/bapppptist/esilv-marketpulse-g02-t27.git
+cd esilv-marketpulse-g02-t27
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python src/main.py
+deactivate
+cd /workspaces/esilv-marketpulse-g02-t27
+git switch main
+git pull --ff-only origin main
+git switch -c evidence/checkpoint-c-bapppptist
+file evidence/checkpoint-c/bapppptist/*
+git add evidence/checkpoint-c/bapppptist/
+git commit -m "docs(evidence): add checkpoint C evidence for bapppptist"
+git push -u origin HEAD
+git switch main
+git pull --ff-only origin main
+git switch -c fix/checkpoint-c-readme
+git add evidence/checkpoint-c/bapppptist/README.md
+git commit -m "docs(evidence): fix checkpoint C README formatting"
+git push -u origin HEAD
