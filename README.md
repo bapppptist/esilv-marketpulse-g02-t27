@@ -504,7 +504,7 @@ In GitHub Codespaces, open the forwarded port **8050** (Ports tab). Stop the ser
 ### Data modes
 - **APPROVED_SAMPLE** (default): the reproducible, authorized path. It reads an approved Bloomberg-stage sample stored in the repository.
 - **LIVE**: not implemented; it raises `NotImplementedError`.
-- The Bloomberg Terminal accessed through Splashtop does not provide a Python API to this project. See Baptiste's notes in `docs/BLOOMBERG_FIELD_MAPPING.md`.
+- The Bloomberg Terminal accessed through Splashtop does not provide a Python API to this project. The Terminal was checked through Splashtop (AAPL US Equity and SPX Index, DES and HP views). From Codespaces, `fetch_bloomberg_prices(mode="LIVE")` raises `NotImplementedError`, so APPROVED_SAMPLE is the final provider mode.
 
 ### Tests
 Run from the repository root:
