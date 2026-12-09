@@ -475,3 +475,45 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+## MarketPulse - release
+
+### Result
+MarketPulse compares **AAPL** (instrument) with the **S&P 500** (benchmark) over one month of daily data:
+- period return of each series,
+- relative performance (instrument return minus benchmark return, in percentage points),
+- a base 100 chart where both series start at 100 on the first common date.
+
+A single calculation chain is used: provider → analytics → `build_market_snapshot()` (in `src/main.py`) → displayed by the terminal **and** by the Dash dashboard. The dashboard does not recompute anything.
+
+### Installation
+Requirements: Python 3.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+### Run
+```bash
+python src/main.py        # terminal summary
+python src/dashboard.py   # Dash dashboard on port 8050
+```
+In GitHub Codespaces, open the forwarded port **8050** (Ports tab). Stop the server with `Ctrl+C`.
+
+### Data modes
+- **APPROVED_SAMPLE** (default): the reproducible, authorized path. It reads an approved Bloomberg-stage sample stored in the repository.
+- **LIVE**: not implemented; it raises `NotImplementedError`.
+- The Bloomberg Terminal accessed through Splashtop does not provide a Python API to this project. The Terminal was checked through Splashtop (AAPL US Equity and SPX Index, DES and HP views). From Codespaces, `fetch_bloomberg_prices(mode="LIVE")` raises `NotImplementedError`, so APPROVED_SAMPLE is the final provider mode.
+
+### Tests
+Run from the repository root:
+```bash
+python tests/validate_market_snapshot.py
+python tests/validate_cli_dash_consistency.py
+```
+
+### Limits
+- Only one instrument / benchmark pair and one period (1 month, daily).
+- No live Bloomberg data: results come from the approved sample.
+- The Dash server is a development server, not a production deployment.
