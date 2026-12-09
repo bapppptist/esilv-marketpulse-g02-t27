@@ -1,2 +1,7 @@
-# External dependencies will be added progressively during the labs.
-# TD01/TD02 intentionally use only the Python standard library.
+# MarketPulse - direct external dependencies only.
+# Standard library modules (json, csv, pathlib, sys) are not listed.
+# Bloomberg API (blpapi) is not required: APPROVED_SAMPLE mode is file-based.
+
+yfinance
+dash
+plotly
